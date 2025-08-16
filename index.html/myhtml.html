@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CalcFusion by Harshit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: radial-gradient(circle at top left, #3b96e8 60%, #e83e8c 100%);
+      color: #fff;
+      min-height: 100vh;
+    }
+    header {
+      text-align: center;
+      padding: 48px 15px 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: rgba(255,255,255,0.1);
+      border-bottom: 2px solid rgba(255,255,255,0.15);
+    }
+    .byline {
+      font-weight: 400;
+      font-size: 1.2rem;
+      margin-top: 8px;
+      opacity: 0.8;
+      font-family: 'Roboto', sans-serif;
+    }
+    main {
+      max-width: 1240px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 30px;
+    }
+    .tool {
+      background: rgba(255,255,255,0.18);
+      border-radius: 16px;
+      padding: 28px 20px 30px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      backdrop-filter: blur(5px);
+      transition: all 0.25s ease;
+      cursor: default;
+      color: #fff;
+    }
+    .tool:hover {
+      box-shadow: 0 12px 38px rgba(232, 62, 140, 0.5);
+      background: rgba(255,255,255,0.28);
+      transform: translateY(-6px);
+    }
+    .tool h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      text-shadow: 0 1px 5px #2ab5ff88;
+    }
+    .tool p {
+      font-size: 1rem;
+      opacity: 0.85;
+      margin-bottom: 16px;
+    }
+    input, select, textarea {
+      width: 100%;
+      max-width: 220px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      border-radius: 7px;
+      border: none;
+      font-size: 1rem;
+      color: #1b2e59;
+      background: linear-gradient(90deg, #7cf4e7 0%, #c89fed 100%);
+      outline-offset: 2px;
+      outline-color: transparent;
+      transition: outline-color 0.2s ease;
+      box-shadow: 0 1px 8px #7851a033;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline-color: #e83e8c;
+      box-shadow: 0 1px 14px #e83e8c88;
+    }
+    button {
+      background: #e83e8c;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background: #d4357e;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 48px;
+    }
+    .output {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.28);
+      color: #1c3a82;
+      font-weight: 700;
+      min-height: 26px;
+      word-break: break-word;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        font-size: 2rem;
+        padding: 36px 10px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    CalcFusion
+    <div class="byline">by Harshit</div>
+  </header>
+  <main>
+    <div class="grid">
+      <!-- 1 Password Generator -->
+      <section class="tool">
+        <h2>Password Generator</h2>
+        <p>Generate strong passwords.</p>
+        <input id="pwdLength" type="number" placeholder="Length (4-32)" min="4" max="32" />
+        <button onclick="generatePassword()">Generate</button>
+        <div class="output" id="pwdResult"></div>
+      </section>
+
+      <!-- 2 Percentage Calculator -->
+      <section class="tool">
+        <h2>Percentage Calculator</h2>
+        <p>Calculate percentage values.</p>
+        <input id="percentValue" type="number" placeholder="Value" />
+        <input id="percentPerc" type="number" placeholder="Percent %" />
+        <button onclick="calculatePercent()">Calculate</button>
+        <div class="output" id="percentResult"></div>
+      </section>
+
+      <!-- 3 BMI Calculator -->
+      <section class="tool">
+        <h2>BMI Calculator</h2>
+        <p>Body Mass Index evaluator.</p>
+        <input id="bmiWeight" type="number" placeholder="Weight (kg)" />
+        <input id="bmiHeight" type="number" placeholder="Height (cm)" />
+        <button onclick="calculateBMI()">Calculate</button>
+        <div class="output" id="bmiResult"></div>
+      </section>
+
+      <!-- 4 Age Calculator -->
+      <section class="tool">
+        <h2>Age Calculator</h2>
+        <p>Find your age from birthdate.</p>
+        <input id="ageBirth" type="date" />
+        <button onclick="calculateAge()">Calculate</button>
+        <div class="output" id="ageResult"></div>
+      </section>
+
+      <!-- 5 Unit Converter -->
+      <section class="tool">
+        <h2>Unit Converter</h2>
+        <p>Convert lengths, masses, temperatures.</p>
+        <select id="unitType" onchange="showUnitOptions()">
+          <option value="length">Length</option>
+          <option value="mass">Mass</option>
+          <option value="temp">Temperature</option>
+        </select>
+        <input id="unitValue" type="number" placeholder="Value" />
+        <select id="unitFrom"></select>
+        <select id="unitTo"></select>
+        <button onclick="convertUnit()">Convert</button>
+        <div class="output" id="unitResult"></div>
+      </section>
+
+      <!-- 6 Currency Converter -->
+      <section class="tool">
+        <h2>Currency Converter</h2>
+        <p>Static exchange rates.</p>
+        <input id="curAmount" type="number" placeholder="Amount" />
+        <select id="curFrom">
+          <option value="USD">USD</option>
+          <option value="INR">INR</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+        </select>
+        <select id="curTo">
+          <option value="USD">USD</option>
+          <option value="INR">INR</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+        </select>
+        <button onclick="convertCurrency()">Convert</button>
+        <div class="output" id="curResult"></div>
+        <small style="opacity:0.7;">Static rates only. Use live APIs for real-time data.</small>
+      </section>
+
+      <!-- 7 Loan Calculator -->
+      <section class="tool">
+        <h2>Loan Calculator</h2>
+        <p>Calculate EMI and interest.</p>
+        <input id="loanAmount" type="number" placeholder="Principal (₹)" />
+        <input id="loanRate" type="number" placeholder="Annual Rate (%)" />
+        <input id="loanYears" type="number" placeholder="Years" />
+        <button onclick="calculateLoan()">Calculate</button>
+        <div class="output" id="loanResult"></div>
+      </section>
+
+      <!-- 8 Tip Calculator -->
+      <section class="tool">
+        <h2>Tip Calculator</h2>
+        <p>Calculate tips and split bills.</p>
+        <input id="tipAmount" type="number" placeholder="Bill Amount" />
+        <input id="tipPerc" type="number" placeholder="Tip (%)" />
+        <input id="tipPeople" type="number" placeholder="People Sharing" />
+        <button onclick="calculateTip()">Calculate</button>
+        <div class="output" id="tipResult"></div>
+      </section>
+
+      <!-- 9 Random Number Generator -->
+      <section class="tool">
+        <h2>Random Number Generator</h2>
+        <p>Generate random integer.</p>
+        <input id="randMin" type="number" placeholder="Min" />
+        <input id="randMax" type="number" placeholder="Max" />
+        <button onclick="generateRandom()">Generate</button>
+        <div class="output" id="randResult"></div>
+      </section>
+
+      <!-- 10 Countdown Timer -->
+      <section class="tool">
+        <h2>Countdown Timer</h2>
+        <p>Simple timer.</p>
+        <input id="countMin" type="number" placeholder="Minutes" min="0" />
+        <input id="countSec" type="number" placeholder="Seconds" min="0" max="59" />
+        <button onclick="startCountdown()">Start</button>
+        <div class="output" id="countResult"></div>
+      </section>
+
+      <!-- 11 Stopwatch -->
+      <section class="tool">
+        <h2>Stopwatch</h2>
+        <p>Simple stopwatch.</p>
+        <button onclick="startStopwatch()">Start</button>
+        <button onclick="stopStopwatch()">Stop</button>
+        <button onclick="resetStopwatch()">Reset</button>
+        <div class="output" id="stopResult">00:00:00</div>
+      </section>
+
+      <!-- 12 Date Difference -->
+      <section class="tool">
+        <h2>Date Difference</h2>
+        <p>Calculate difference between two dates.</p>
+        <input id="date1" type="date" />
+        <input id="date2" type="date" />
+        <button onclick="dateDiff()">Calculate</button>
+        <div class="output" id="dateDiffResult"></div>
+      </section>
+
+      <!-- 13 Date to Day Finder -->
+      <section class="tool">
+        <h2>Date to Day Finder</h2>
+        <p>Find the day of the week.</p>
+        <input id="dayDateInput" type="date" />
+        <button onclick="findDay()">Find Day</button>
+        <div class="output" id="dayDateResult"></div>
+      </section>
+
+      <!-- 14 Text Case Converter -->
+      <section class="tool">
+        <h2>Text Case Converter</h2>
+        <p>Convert text case.</p>
+        <textarea id="caseInput" rows="3" placeholder="Enter text"></textarea>
+        <select id="caseType">
+          <option value="upper">UPPERCASE</option>
+          <option value="lower">lowercase</option>
+          <option value="title">Title Case</option>
+        </select>
+        <button onclick="convertCase()">Convert</button>
+        <div class="output" id="caseResult"></div>
+      </section>
+
+      <!-- 15 IP Address Finder -->
+      <section class="tool">
+        <h2>IP Address Finder</h2>
+        <p>Get your public IP address.</p>
+        <button onclick="getIP()">Find IP</button>
+        <div class="output" id="ipResult"></div>
+      </section>
+
+      <!-- 16 Hex/RGB Converter -->
+      <section class="tool">
+        <h2>Hex/RGB Converter</h2>
+        <p>Convert HEX color to RGB and vice versa.</p>
+        <input id="hexInput" type="text" placeholder="HEX (#RRGGBB) or RGB (rgb(,,))" />
+        <button onclick="hexRGB()">Convert</button>
+        <div class="output" id="hexResult"></div>
+      </section>
+
+      <!-- 17 Markdown to HTML -->
+      <section class="tool">
+        <h2>Markdown to HTML</h2>
+        <p>Convert markdown text into HTML.</p>
+        <textarea id="mdInput" rows="3" placeholder="Type Markdown"></textarea>
+        <button onclick="mdToHTML()">Convert</button>
+        <div class="output" id="mdResult"></div>
+      </section>
+
+      <!-- 18 Character Counter -->
+      <section class="tool">
+        <h2>Character Counter</h2>
+        <p>Count characters, words, and paragraphs.</p>
+        <textarea id="ccInput" rows="3" placeholder="Enter text"></textarea>
+        <button onclick="countChars()">Count</button>
+        <div class="output" id="ccResult"></div>
+      </section>
+
+      <!-- 19 Calendar -->
+      <section class="tool">
+        <h2>Calendar</h2>
+        <p>Pick a date.</p>
+        <input id="calInput" type="date" />
+        <div class="output" id="calResult"></div>
+      </section>
+
+      <!-- 20 Prime Number Checker -->
+      <section class="tool">
+        <h2>Prime Number Checker</h2>
+        <p>Check if number is prime.</p>
+        <input id="primeInput" type="number" placeholder="Enter number" />
+        <button onclick="isPrime()">Check</button>
+        <div class="output" id="primeResult"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Tool 1 - Password Generator
+    function generatePassword() {
+      const len = parseInt(document.getElementById('pwdLength').value, 10);
+      if (!len || len < 4 || len > 32) {
+        return showResult('pwdResult', 'Enter length 4 to 32');
+      }
+      const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
+      let pwd = "";
+      for (let i = 0; i < len; i++) {
+        pwd += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      showResult('pwdResult', pwd);
+    }
+
+    // Tool 2 - Percentage Calculator
+    function calculatePercent() {
+      const val = parseFloat(document.getElementById('percentValue').value);
+      const pct = parseFloat(document.getElementById('percentPerc').value);
+      if (isNaN(val) || isNaN(pct)) {
+        showResult('percentResult', 'Please enter both values');
+        return;
+      }
+      showResult('percentResult', `${pct}% of ${val} = ${(val * pct / 100).toFixed(2)}`);
+    }
+
+    // Tool 3 - BMI Calculator
+    function calculateBMI() {
+      const w = parseFloat(document.getElementById('bmiWeight').value);
+      const h = parseFloat(document.getElementById('bmiHeight').value) / 100;
+      if (isNaN(w) || isNaN(h) || h <= 0) {
+        return showResult('bmiResult', 'Enter valid weight and height');
+      }
+      const bmi = w / (h * h);
+      let cat;
+      if (bmi < 18.5) cat = "Underweight";
+      else if (bmi < 25) cat = "Normal";
+      else if (bmi < 30) cat = "Overweight";
+      else cat = "Obese";
+      showResult('bmiResult', `BMI: ${bmi.toFixed(2)} (${cat})`);
+    }
+
+    // Tool 4 - Age Calculator
+    function calculateAge() {
+      const birth = document.getElementById('ageBirth').value;
+      if (!birth) return showResult('ageResult', 'Enter a birthdate');
+      const bdate = new Date(birth);
+      const today = new Date();
+      let age = today.getFullYear() - bdate.getFullYear();
+      const m = today.getMonth() - bdate.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < bdate.getDate())) age--;
+      showResult('ageResult', `Age: ${age} years`);
+    }
+
+    // Tool 5 - Unit Converter
+    const unitSettings = {
+      length: ['meters', 'kilometers', 'miles'],
+      mass: ['grams', 'kilograms', 'pounds'],
+      temp: ['Celsius', 'Fahrenheit', 'Kelvin']
+    };
+    function showUnitOptions() {
+      const type = document.getElementById('unitType').value;
+      const fromEl = document.getElementById('unitFrom');
+      const toEl = document.getElementById('unitTo');
+      fromEl.innerHTML = '';
+      toEl.innerHTML = '';
+      unitSettings[type].forEach(u => {
+        fromEl.add(new Option(u, u));
+        toEl.add(new Option(u, u));
+      });
+    }
+    showUnitOptions();
+    function convertUnit() {
+      const type = document.getElementById('unitType').value;
+      const val = parseFloat(document.getElementById('unitValue').value);
+      const from = document.getElementById('unitFrom').value;
+      const to = document.getElementById('unitTo').value;
+      if (isNaN(val)) return showResult('unitResult', 'Enter a value');
+
+      let converted;
+      if (type === 'length') {
+        // Convert all to meters
+        const toMeters = {
+          meters: 1,
+          kilometers: 1000,
+          miles: 1609.34
+        };
+        const valMeters = val * toMeters[from];
+        converted = valMeters / toMeters[to];
+      } else if (type === 'mass') {
+        const toGrams = {
+          grams: 1,
+          kilograms: 1000,
+          pounds: 453.592
+        };
+        const valGrams = val * toGrams[from];
+        converted = valGrams / toGrams[to];
+      } else {
+        // Temperature conversions
+        if (from === to) converted = val;
+        else if (from === 'Celsius' && to === 'Fahrenheit') converted = val * 9/5 + 32;
+        else if (from === 'Celsius' && to === 'Kelvin') converted = val + 273.15;
+        else if (from === 'Fahrenheit' && to === 'Celsius') converted = (val - 32) * 5/9;
+        else if (from === 'Fahrenheit' && to === 'Kelvin') converted = (val - 32) * 5/9 + 273.15;
+        else if (from === 'Kelvin' && to === 'Celsius') converted = val - 273.15;
+        else if (from === 'Kelvin' && to === 'Fahrenheit') converted = (val - 273.15) * 9/5 + 32;
+      }
+      showResult('unitResult', `${val} ${from} = ${converted.toFixed(4)} ${to}`);
+    }
+
+    // Tool 6 - Currency Converter (Static rates)
+    const currencyRates = { USD:1, INR:83, EUR:0.92, GBP:0.77 };
+    function convertCurrency() {
+      const amt = parseFloat(document.getElementById('curAmount').value);
+      const from = document.getElementById('curFrom').value;
+      const to = document.getElementById('curTo').value;
+      if (isNaN(amt)) return showResult('curResult', 'Enter amount');
+      const usdValue = amt / currencyRates[from];
+      const result = usdValue * currencyRates[to];
+      showResult('curResult', `${amt} ${from} ≈ ${result.toFixed(2)} ${to}`);
+    }
+
+    // Tool 7 - Loan Calculator
+    function calculateLoan() {
+      const principal = parseFloat(document.getElementById('loanAmount').value);
+      const annualRate = parseFloat(document.getElementById('loanRate').value);
+      const years = parseFloat(document.getElementById('loanYears').value);
+      if(!principal || !annualRate || !years) return showResult('loanResult', 'Fill all fields');
+      const r = annualRate / 100 / 12;
+      const n = years * 12;
+      const emi = (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const total = emi * n;
+      const interest = total - principal;
+      showResult('loanResult', `EMI: ₹${emi.toFixed(2)}, Total: ₹${total.toFixed(2)}, Interest: ₹${interest.toFixed(2)}`);
+    }
+
+    // Tool 8 - Tip Calculator
+    function calculateTip() {
+      const bill = parseFloat(document.getElementById('tipAmount').value);
+      const percent = parseFloat(document.getElementById('tipPerc').value);
+      const peopleCount = parseInt(document.getElementById('tipPeople').value) || 1;
+      if (!bill || percent < 0 || peopleCount < 1) return showResult('tipResult', 'Enter valid inputs');
+      const tipAmount = bill * percent / 100;
+      const total = bill + tipAmount;
+      const perPerson = total / peopleCount;
+      showResult('tipResult', `Tip: ₹${tipAmount.toFixed(2)}, Total: ₹${total.toFixed(2)}, Per Person: ₹${perPerson.toFixed(2)}`);
+    }
+
+    // Tool 9 - Random Number Generator
+    function generateRandom() {
+      const min = parseInt(document.getElementById('randMin').value);
+      const max = parseInt(document.getElementById('randMax').value);
+      if (isNaN(min) || isNaN(max) || min > max) return showResult('randResult', 'Enter valid range');
+      const rand = Math.floor(Math.random() * (max - min + 1)) + min;
+      showResult('randResult', rand);
+    }
+
+    // Tool 10 - Countdown Timer
+    let countdownInterval = null;
+    function startCountdown() {
+      clearInterval(countdownInterval);
+      let min = parseInt(document.getElementById('countMin').value) || 0;
+      let sec = parseInt(document.getElementById('countSec').value) || 0;
+      let totalSec = min * 60 + sec;
+      if (totalSec <= 0) return showResult('countResult', 'Set time greater than zero');
+      countdownInterval = setInterval(() => {
+        const m = Math.floor(totalSec / 60);
+        const s = totalSec % 60;
+        showResult('countResult', `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`);
+        totalSec--;
+        if(totalSec < 0) {
+          clearInterval(countdownInterval);
+          showResult('countResult', "Time's up!");
+        }
+      }, 1000);
+    }
+
+    // Tool 11 - Stopwatch
+    let swRunning = false, swSeconds = 0, swInterval = null;
+    function startStopwatch() {
+      if (swRunning) return;
+      swRunning = true;
+      swInterval = setInterval(() => {
+        swSeconds++;
+        const h = Math.floor(swSeconds / 3600);
+        const m = Math.floor((swSeconds % 3600) / 60);
+        const s = swSeconds % 60;
+        showResult('stopResult', `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`);
+      }, 1000);
+    }
+    function stopStopwatch() {
+      swRunning = false;
+      clearInterval(swInterval);
+    }
+    function resetStopwatch() {
+      stopStopwatch();
+      swSeconds = 0;
+      showResult('stopResult', '00:00:00');
+    }
+
+    // Tool 12 - Date Difference
+    function dateDiff() {
+      const d1 = new Date(document.getElementById('date1').value);
+      const d2 = new Date(document.getElementById('date2').value);
+      if (isNaN(d1) || isNaN(d2)) return showResult('dateDiffResult', 'Select both dates');
+      const diffTime = Math.abs(d2 - d1);
+      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+      const diffWeeks = (diffDays / 7).toFixed(2);
+      const diffMonths = (diffDays / 30.44).toFixed(2);
+      showResult('dateDiffResult', `${diffDays} days ≈ ${diffWeeks} weeks ≈ ${diffMonths} months`);
+    }
+
+    // Tool 13 - Date to Day Finder
+    function findDay() {
+      const d = new Date(document.getElementById('dayDateInput').value);
+      if (isNaN(d)) return showResult('dayDateResult', 'Select a date');
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      showResult('dayDateResult', `Day of the week: ${days[d.getDay()]}`);
+    }
+
+    // Tool 14 - Text Case Converter
+    function convertCase() {
+      let txt = document.getElementById('caseInput').value;
+      const type = document.getElementById('caseType').value;
+      if (!txt) return showResult('caseResult', 'Please enter text');
+      if(type === 'upper') txt = txt.toUpperCase();
+      else if(type === 'lower') txt = txt.toLowerCase();
+      else txt = txt.replace(/\b\w/g, c => c.toUpperCase());
+      showResult('caseResult', txt);
+    }
+
+    // Tool 15 - IP Address Finder
+    function getIP() {
+      fetch('https://api.ipify.org?format=json')
+        .then(res => res.json())
+        .then(data => showResult('ipResult', data.ip))
+        .catch(() => showResult('ipResult', 'Unable to fetch IP'));
+    }
+
+    // Tool 16 - Hex/RGB Converter
+    function hexRGB() {
+      let val = document.getElementById('hexInput').value.trim();
+      let res = '';
+      if (val.startsWith('#')) val = val.slice(1);
+      if (/^[0-9a-fA-F]{6}$/.test(val)) {
+        const r = parseInt(val.substr(0,2),16);
+        const g = parseInt(val.substr(2,2),16);
+        const b = parseInt(val.substr(4,2),16);
+        res = `RGB: (${r}, ${g}, ${b})`;
+      } else if (/^rgb\((\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3})\)$/i.test(val)) {
+        const nums = val.match(/\d+/g);
+        res = "#" + nums.map(x => ("0" + parseInt(x).toString(16)).slice(-2)).join('');
+      } else {
+        res = 'Invalid HEX or RGB format';
+      }
+      showResult('hexResult', res);
+    }
+
+    // Tool 17 - Markdown to HTML
+    function mdToHTML() {
+      let md = document.getElementById('mdInput').value;
+      if (!md) return showResult('mdResult', 'Enter markdown text');
+      let html = md
+        .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+        .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+        .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+        .replace(/\*\*(.*?)\*\*/gim, '<b>$1</b>')
+        .replace(/\*(.*?)\*/gim, '<i>$1</i>')
+        .replace(/\`(.*?)\`/gim, '<code>$1</code>')
+        .replace(/\n/gim, '<br />');
+      document.getElementById('mdResult').innerHTML = html;
+    }
+
+    // Tool 18 - Character Counter
+    function countChars() {
+      const txt = document.getElementById('ccInput').value;
+      if (!txt) return showResult('ccResult', 'Enter some text');
+      const chars = txt.length;
+      const words = txt.trim().split(/\s+/).filter(Boolean).length;
+      const paras = txt.split(/\n+/).filter(Boolean).length;
+      showResult('ccResult', `Characters: ${chars}, Words: ${words}, Paragraphs: ${paras}`);
+    }
+
+    // Tool 19 - Calendar (just shows chosen date)
+    document.getElementById('calInput').addEventListener('change', () => {
+      const val = document.getElementById('calInput').value;
+      showResult('calResult', val ? `Selected date: ${val}` : '');
+    });
+
+    // Tool 20 - Prime Number Checker
+    function isPrime() {
+      const val = parseInt(document.getElementById('primeInput').value);
+      if (isNaN(val) || val < 2) return showResult('primeResult', 'Enter an integer ≥ 2');
+      for (let i = 2; i <= Math.sqrt(val); i++) {
+        if (val % i === 0) return showResult('primeResult', 'Not prime');
+      }
+      showResult('primeResult', 'Prime!');
+    }
+
+    // Utility: show results safely
+    function showResult(id, content) {
+      document.getElementById(id).innerHTML = content;
+    }
+  </script>
+</body>
+</html>
